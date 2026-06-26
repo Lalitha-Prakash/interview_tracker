@@ -2,7 +2,7 @@ class UsersController < ApplicationController
   def create
     Rails.logger.info "Signup request received for email: #{params[:email]}"
 
-    binding.break
+    #binding.break
 
     user = User.new(user_params)
 
