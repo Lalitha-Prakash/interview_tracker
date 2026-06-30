@@ -1,0 +1,36 @@
+module Mutations
+  class LoginUser < BaseMutation
+    argument :email, String, required: true
+    argument :password, String, required: true
+
+    field :token, String, null: true
+    field :message, String, null: true
+    field :errors, [String], null: false
+
+    def resolve(email:, password:)
+      user = User.find_by(email: email)
+
+      if user&.authenticate(password)
+
+        token = JsonWebToken.encode(
+          user_id: user.id
+        )
+
+        {
+          token: token,
+          message: "Login successful",
+          errors: []
+        }
+
+      else
+
+        {
+          token: nil,
+          message: nil,
+          errors: ["Invalid email or password"]
+        }
+
+      end
+    end
+  end
+end
